@@ -1,0 +1,55 @@
+/*
+* max7219.c
+ *
+ *  Created on: Aug 25, 2025
+ *      Author: Kostya Kolganov
+ */
+
+
+#include "max7219.h"
+
+#include "main.h"
+
+
+void max7219_transmit(uint8_t addr, uint8_t data) {
+    uint16_t packed = (addr << 8) | data;
+    HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_RESET);
+    HAL_SPI_Transmit(&hspi1, (uint8_t*) &packed, 1, 0xFFFF);
+    HAL_GPIO_WritePin(CS_GPIO_Port, CS_Pin, GPIO_PIN_SET);
+}
+
+
+//включает все микросхемы, настраивает яркость, отключает decode, очищает дисплей.
+void max7219_init(void){
+    max7219_transmit(MAX7219_DECODE_MODE, 0x00);
+    max7219_transmit(MAX7219_INTENSITY, 0x0F);
+    max7219_transmit(MAX7219_SCAN_LIMIT, 0x07);
+    max7219_transmit()
+
+}
+
+void max7219_clear(void) {
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

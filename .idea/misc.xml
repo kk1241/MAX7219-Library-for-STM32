@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug-ARM-GCC" ENABLED="true" CONFIG_NAME="Debug" TOOLCHAIN_NAME="ARM-GCC" GENERATION_OPTIONS="-DCMAKE_TOOLCHAIN_FILE=/Users/kk128/stm_project/laba123/arm-gcc-toolchain.cmake" />
+    </configurations>
+  </component>
+</project>
