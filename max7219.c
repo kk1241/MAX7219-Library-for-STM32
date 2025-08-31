@@ -1,10 +1,6 @@
-/*
-* max7219.c
- *
- *  Created on: Aug 25, 2025
- *      Author: Kostya Kolganov
- */
-
+//
+// Created by Kostya Kolganov on 29.08.2025.
+//
 
 #include "max7219.h"
 
@@ -24,13 +20,16 @@ void max7219_init(void){
     max7219_transmit(MAX7219_DECODE_MODE, 0x00);
     max7219_transmit(MAX7219_INTENSITY, 0x0F);
     max7219_transmit(MAX7219_SCAN_LIMIT, 0x07);
-    max7219_transmit()
-
+    max7219_transmit(MAX7219_SHUTDOWN, 0x01);
+    max7219_transmit(MAX7219_DISPLAY_TEST, 0x01);
+    HAL_Delay(2000);
+    max7219_transmit(MAX7219_DISPLAY_TEST, 0x00);
 }
 
 void max7219_clear(void) {
-
-
+    for (uint8_t i = 0; i < 8; i++) {
+        max7219_transmit(i + 1, 0x00);
+    }
 }
 
 

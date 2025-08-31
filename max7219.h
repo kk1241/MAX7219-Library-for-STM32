@@ -12,7 +12,7 @@
 #include "stm32f1xx_hal.h"
 #include "stm32f1xx_hal_spi.h"
 
-SPI_HandleTypeDef hspi1;
+extern SPI_HandleTypeDef hspi1;
 
 /*Register Address*/
 #define MAX7219_DIGIT0 0x01
